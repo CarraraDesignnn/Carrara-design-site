@@ -1,0 +1,38 @@
+/* private-v1: /private/ (Client List signup) and /private/submit/ (offer a car privately). Not linked from the menu, not indexed. */
+.pv{position:relative;min-height:100vh;padding:clamp(110px,16vh,170px) 0 clamp(70px,10vh,120px);overflow:hidden}
+.pv-bg{position:absolute;inset:0;z-index:0}
+.pv-bg img{width:100%;height:100%;object-fit:cover;opacity:.28}
+.pv-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#000,#0009 30%,#000000c8 70%,#000)}
+.pv-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start}
+.pv-copy{position:sticky;top:120px}
+.pv-copy .h2{margin:8px 0 22px}
+.pv-copy .body{max-width:46ch}
+html:not(#t):not(#u) body .pv-note{margin:28px 0 0;font-family:'Carrara Mono',ui-monospace,Menlo,monospace!important;font-size:var(--t-label)!important;letter-spacing:var(--t-track)!important;text-transform:uppercase!important;color:var(--muted)}
+.pv-link{display:inline-block;margin-top:26px;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;opacity:.85}
+.pv-link:hover{opacity:1}
+html:not(#t):not(#u) body .pv-form{grid-template-columns:1fr 1fr!important;gap:6px 28px!important;padding:clamp(26px,3.4vw,46px)!important}
+html:not(#t):not(#u) body .pv-form .field{padding-top:18px!important}
+html:not(#t):not(#u) body .pv-form .field label{top:30px!important;font-size:12px!important}
+html:not(#t):not(#u) body .pv-form .field input:focus+label,html:not(#t):not(#u) body .pv-form .field input:not(:placeholder-shown)+label,html:not(#t):not(#u) body .pv-form .field textarea:focus+label,html:not(#t):not(#u) body .pv-form .field textarea:not(:placeholder-shown)+label{top:0!important;font-size:10px!important}
+html:not(#t):not(#u) body .pv-form .field input,html:not(#t):not(#u) body .pv-form .field textarea{padding:12px 0!important}
+html:not(#t):not(#u) body .pv-form .field textarea{min-height:84px!important;height:auto!important;resize:vertical!important}
+html:not(#t):not(#u) body .pv-form .form-foot{margin-top:26px!important;flex-wrap:wrap!important}
+html:not(#t):not(#u) body .pv-group{grid-column:1/-1;margin:26px 0 0;font-family:'Carrara Mono',ui-monospace,Menlo,monospace!important;font-size:var(--t-label)!important;letter-spacing:var(--t-track)!important;text-transform:uppercase;color:var(--white)}
+.pv-form .pv-group:first-of-type{margin-top:0}
+html:not(#t):not(#u) body .pv-hint{grid-column:1/-1;margin:8px 0 0;font-size:13px!important;color:var(--muted)}
+.pv-check{display:flex;align-items:center;gap:10px;align-self:end;padding-bottom:14px;font-size:15px;cursor:pointer}
+.pv-radios{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.pv-radios label{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
+.pv-check input,.pv-radios input{width:18px;height:18px;margin:0;accent-color:currentColor;flex:none}
+.pv-form.is-sending button{opacity:.5;pointer-events:none}
+.pv-done{position:relative;z-index:1}
+.pv-done h2{margin:0 0 10px}
+html.theme-light .pv-bg img{opacity:.18}
+html.theme-light .pv-bg:after{background:linear-gradient(to bottom,#f5f5f3,#f5f5f3cc 30%,#f5f5f3e6 70%,#f5f5f3)}
+@media (max-width:860px){
+  .pv{padding-top:96px}
+  .pv-grid{grid-template-columns:1fr}
+  .pv-copy{position:static}
+  html:not(#t):not(#u) body .pv-form{grid-template-columns:1fr!important;padding:22px 18px!important}
+  .pv-check{padding-bottom:0;margin-top:14px}
+}
