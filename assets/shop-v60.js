@@ -221,7 +221,7 @@
       if(lft)lft.textContent=multi?(function(){var e=MAINH[0].edition,same=MAINH.every(function(x){return x.edition===e});return same&&e?e+' of each':'Limited editions'})():editionLine(p);
       slot.innerHTML='';slot.classList.add('is-empty');
     }else{
-      if(kick)kick.textContent=p?dropLabel(d.number)+' · Sold out':'Monthly drop';
+      if(kick)kick.textContent=p?dropLabel(d.number)+' · Sold out':'Limited editions';
       if(title)title.textContent='Drop Launch Date · '+dateLabel();
       if(lft)lft.textContent='';
       slot.classList.remove('is-empty');slot.innerHTML=countdownHTML();
