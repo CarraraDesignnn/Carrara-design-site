@@ -38,8 +38,8 @@
   <link rel="stylesheet" href="/assets/type-v5.css" />
   <link rel="stylesheet" href="/assets/header-v4.css" />
   <script src="/assets/edgescroll-v1.js" defer></script>
-  <link rel="stylesheet" href="/assets/private-v1.css" />
-  <script src="/assets/private-v1.js" defer></script>
+  <link rel="stylesheet" href="/assets/private-v2.css" />
+  <script src="/assets/private-v2.js" defer></script>
 </head>
 <body>
   <header class="header page-header">
@@ -47,34 +47,16 @@
     <a href="/" class="header-logo" aria-label="Carrara Design home"><img src="/logo.png" alt="Carrara Design" width="640" height="398" class="logo-mark" /></a>
     <a href="/#inquire" class="header-cta">Inquire</a>
   </header>
-  <main class="pv" id="private"><section class="pv-hero"><img src="/img/p/huayra/hero-desk-2000.jpg" alt="Sparky’s Huayra BC" fetchpriority="high" decoding="async"><div class="pv-shade"></div><div class="wrap pv-hero-copy"><h1 class="h2">Offer Your Car Privately</h1></div></section>
+  <main class="pv" id="private">
     <div class="wrap pv-grid">
-      <div class="pv-copy">
-        <p class="body">Share your car with fellow Carrara Design clients before it goes public. Send us the details and we’ll be in touch personally.</p>
-        <p class="body">Nothing is shared with the list until we’ve spoken with you.</p>
+      <figure class="pv-media"><img style="object-position:50% 80%" src="/img/p/huayra/hero-desk-2000.jpg" alt="Sparky’s Huayra BC" fetchpriority="high" decoding="async"></figure>
+      <div class="pv-info">
+        <h1 class="h2">Offer Your Car Privately</h1>
+        <p class="body">Share your car with fellow Carrara Design clients before it goes public. Send us the basics and we’ll be in touch personally. Nothing is shared until we’ve spoken.</p>
+        <div class="pv-team"><span class="pv-faces"><img src="/img/team-anthony2.jpg" alt="Anthony" width="120" height="120"><img src="/img/team-tanner.jpg" alt="Tanner" width="120" height="120"></span><p>Every car is handled personally by <strong>Anthony</strong> and <strong>Tanner</strong>.</p></div>
+        <form class="pv-form" data-pv method="POST" action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="29d94e8d-339a-47d5-9e29-dfc8736775ab"><input type="hidden" name="subject" value="Private car submission"><input type="hidden" name="from_name" value="Carrara Design website"><input type="hidden" name="form" value="Car submission"><p class="hp" aria-hidden="true"><label>Leave this empty <input tabindex="-1" autocomplete="off" name="company-website"></label></p><div class="field"><input id="s-name" name="name" type="text" placeholder=" " required autocomplete="name"><label for="s-name">Full name *</label></div><div class="field"><input id="s-email" name="email" type="email" placeholder=" " required autocomplete="email" inputmode="email"><label for="s-email">Email *</label></div><div class="field"><input id="s-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel"><label for="s-phone">Phone (optional)</label></div><div class="field"><input id="s-car" name="car" type="text" placeholder=" " required><label for="s-car">Year, make and model *</label></div><div class="field"><input id="s-price" name="asking_price" type="text" placeholder=" "><label for="s-price">Asking price (optional)</label></div><div class="field"><input id="s-photos" name="photos_link" type="url" placeholder=" " inputmode="url"><label for="s-photos">Link to photos (optional)</label></div><div class="field"><textarea id="s-notes" name="details" rows="3" placeholder=" "></textarea><label for="s-notes">Mileage, location, spec, anything else</label></div><div class="pv-foot"><button type="submit" class="btn btn-light">Submit your car</button><p class="form-note">Held in strict confidence.</p></div></form>
         <a class="pv-link" href="/private/">Not on the list yet? Join here&nbsp;&nbsp;→</a>
       </div>
-      <form class="form pv-form" data-pv method="POST" action="https://api.web3forms.com/submit"><input type="hidden" name="access_key" value="29d94e8d-339a-47d5-9e29-dfc8736775ab"><input type="hidden" name="subject" value="Private car submission"><input type="hidden" name="from_name" value="Carrara Design website"><input type="hidden" name="form" value="Car submission"><p class="hp" aria-hidden="true"><label>Leave this empty <input tabindex="-1" autocomplete="off" name="company-website"></label></p>
-        <p class="pv-group field-full">About you</p>
-        <div class="field field-full"><input id="s-name" name="name" type="text" placeholder=" " required autocomplete="name"><label for="s-name">Full name *</label></div>
-        <div class="field"><input id="s-email" name="email" type="email" placeholder=" " required autocomplete="email" inputmode="email"><label for="s-email">Email *</label></div>
-        <div class="field"><input id="s-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" inputmode="tel"><label for="s-phone">Phone (optional)</label></div>
-        <p class="pv-group field-full">The car</p>
-        <div class="field field-full"><input id="s-car" name="make_and_model" type="text" placeholder=" " required><label for="s-car">Make and model *</label></div>
-        <div class="field"><input id="s-year" name="year" type="text" placeholder=" " required inputmode="numeric"><label for="s-year">Year *</label></div>
-        <div class="field"><input id="s-miles" name="mileage" type="text" placeholder=" "><label for="s-miles">Mileage</label></div>
-        <div class="field field-full"><input id="s-loc" name="location" type="text" placeholder=" "><label for="s-loc">Location (city, country)</label></div>
-        <div class="field field-full"><textarea id="s-spec" name="specification" rows="3" placeholder=" "></textarea><label for="s-spec">Specification: paint, interior, key options</label></div>
-        <p class="pv-group field-full">Price and photos</p>
-        <div class="field"><input id="s-price" name="asking_price" type="text" placeholder=" "><label for="s-price">Asking price (USD)</label></div>
-        <label class="pv-check"><input type="checkbox" name="open_to_offers" value="Yes"> Open to offers</label>
-        <div class="field field-full"><input id="s-photos" name="photos_link" type="url" placeholder=" " inputmode="url"><label for="s-photos">Link to photos (Google Drive, Dropbox, iCloud)</label></div>
-        <p class="pv-hint field-full">No link? We’ll ask for photos when we reply.</p>
-        <p class="pv-group field-full">How should we share it?</p>
-        <div class="pv-radios field-full"><label><input type="radio" name="sharing" value="Share with the full list" checked> Share with the full list</label><label><input type="radio" name="sharing" value="Discreetly, with serious buyers only"> Discreetly, with serious buyers only</label></div>
-        <div class="field field-full"><textarea id="s-notes" name="notes" rows="3" placeholder=" "></textarea><label for="s-notes">Anything else we should know</label></div>
-        <div class="form-foot field-full"><button type="submit" class="btn btn-light">Submit your car</button><p class="form-note">Held in strict confidence.</p></div>
-      </form>
     </div>
   </main>
 

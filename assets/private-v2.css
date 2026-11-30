@@ -1,0 +1,36 @@
+/* private-v2: /private/ and /private/submit/. Same layout as the print pages: rounded photo left, copy and a plain form right. */
+.pv{padding:clamp(100px,13vh,130px) 0 clamp(64px,10vh,110px)}
+.pv-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.pv-media{margin:0;position:sticky;top:100px}
+.pv-media img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
+.pv-info{max-width:520px;padding-top:4px}
+html:not(#t):not(#u):not(#v) body .pv-info .h2{margin:0 0 18px}
+.pv-info .body{margin:0}
+.pv-team{display:flex;align-items:center;gap:14px;margin:24px 0 8px}
+.pv-faces{display:flex;flex:none}
+.pv-faces img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--black,#000)}
+.pv-faces img+img{margin-left:-10px}
+html.theme-light .pv-faces img{border-color:#f5f5f3}
+html:not(#t):not(#u):not(#v) body .pv-team p{margin:0;font-size:14px!important;line-height:1.45;color:var(--muted)}
+.pv-team strong{font-weight:500;color:var(--white)}
+.pv-form{display:grid;grid-template-columns:1fr;margin-top:8px}
+html:not(#t):not(#u):not(#v) body .pv-form .field{padding-top:14px}
+html:not(#t):not(#u):not(#v) body .pv-form .field input,html:not(#t):not(#u):not(#v) body .pv-form .field textarea{padding:10px 0;height:auto;min-height:0;font-size:16px}
+html:not(#t):not(#u):not(#v) body .pv-form .field textarea{min-height:72px;resize:vertical}
+html:not(#t):not(#u):not(#v) body .pv-form .field label{top:24px}
+html:not(#t):not(#u):not(#v) body .pv-form .field input:focus+label,html:not(#t):not(#u):not(#v) body .pv-form .field input:not(:placeholder-shown)+label,html:not(#t):not(#u):not(#v) body .pv-form .field textarea:focus+label,html:not(#t):not(#u):not(#v) body .pv-form .field textarea:not(:placeholder-shown)+label{top:0}
+.pv-foot{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:28px}
+.pv-foot .btn{border-radius:999px}
+html:not(#t):not(#u):not(#v) body .pv-foot .form-note{margin:0}
+.pv-link{display:inline-block;margin-top:36px;font-size:14px;color:var(--muted);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.pv-link:hover{color:var(--white)}
+.pv-form.is-sending button{opacity:.5;pointer-events:none}
+.pv-done{margin-top:24px}
+html:not(#t):not(#u):not(#v) body .pv-done .h3{margin:0 0 8px}
+@media (max-width:860px){
+  .pv{padding-top:84px}
+  .pv-grid{grid-template-columns:1fr;gap:28px}
+  .pv-media{position:static}
+  .pv-media img{aspect-ratio:4/3}
+  .pv-info{max-width:none}
+}
