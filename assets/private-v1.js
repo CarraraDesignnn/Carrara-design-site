@@ -7,6 +7,8 @@
       var d={};new FormData(f).forEach(function(v,k){if(k!=='company-website')d[k]=v});
       if(!d.open_to_offers&&f.querySelector('[name="open_to_offers"]'))d.open_to_offers='No';
       if(d.name)d.subject=d.subject+' — '+d.name;
+      if(d.form==='Client List signup'){fetch('/api/client-list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){if(!r.ok){d.shopify_note='Not saved to Shopify automatically ('+(r.error||'error')+'). Add by hand.'}}).catch(function(){}).then(send);}else send();
+      function send(){
       f.classList.add('is-sending');var old=f.querySelector('.form-error');if(old)old.remove();
       fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json()}).then(function(r){if(!r.success)throw 0;
@@ -16,6 +18,7 @@
                          :'<h2 class="h3">You’re on the list.</h2><p class="body">Thank you. We’ll be in touch when there’s something worth sharing.</p>';
         f.replaceWith(box);box.scrollIntoView({behavior:'smooth',block:'center'});
       }).catch(function(){f.classList.remove('is-sending');f.querySelector('.form-foot').insertAdjacentHTML('beforeend','<p class="form-error">Something went wrong. Please try again, or email <a href="mailto:contact@carrara.design">contact@carrara.design</a>.</p>')});
+      }
     });
   });
 })();

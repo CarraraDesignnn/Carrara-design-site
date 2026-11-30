@@ -1,10 +1,13 @@
 /* private-v1: /private/ (Client List signup) and /private/submit/ (offer a car privately). Not linked from the menu, not indexed. */
-.pv{position:relative;min-height:100vh;padding:clamp(110px,16vh,170px) 0 clamp(70px,10vh,120px);overflow:hidden}
-.pv-bg{position:absolute;inset:0;z-index:0}
-.pv-bg img{width:100%;height:100%;object-fit:cover;opacity:.28}
-.pv-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#000,#0009 30%,#000000c8 70%,#000)}
+.pv{position:relative;padding:0 0 clamp(70px,10vh,120px)}
+.pv-hero{position:relative;height:min(72vh,820px);min-height:420px;overflow:hidden;margin-bottom:clamp(48px,8vh,96px)}
+.pv-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-shade{position:absolute;inset:0;background:linear-gradient(to bottom,#0000 45%,#000000a6 82%,#000)}
+.pv-hero-copy{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px)}
+html:not(#t):not(#u):not(#v) body .pv-hero h1{margin:0;color:#fff!important;font-size:var(--t-display)!important}
+html.theme-light .pv-shade{background:linear-gradient(to bottom,#0000 45%,#0000008c 85%,#000000b3)}
 .pv-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:start}
-.pv-copy{position:sticky;top:120px}
+.pv-copy{position:sticky;top:110px}
 .pv-copy .h2{margin:8px 0 22px}
 .pv-copy .body{max-width:46ch}
 html:not(#t):not(#u) body .pv-note{margin:28px 0 0;font-family:'Carrara Mono',ui-monospace,Menlo,monospace!important;font-size:var(--t-label)!important;letter-spacing:var(--t-track)!important;text-transform:uppercase!important;color:var(--muted)}
@@ -27,10 +30,8 @@ html:not(#t):not(#u) body .pv-hint{grid-column:1/-1;margin:8px 0 0;font-size:13p
 .pv-form.is-sending button{opacity:.5;pointer-events:none}
 .pv-done{position:relative;z-index:1}
 .pv-done h2{margin:0 0 10px}
-html.theme-light .pv-bg img{opacity:.18}
-html.theme-light .pv-bg:after{background:linear-gradient(to bottom,#f5f5f3,#f5f5f3cc 30%,#f5f5f3e6 70%,#f5f5f3)}
 @media (max-width:860px){
-  .pv{padding-top:96px}
+  .pv-hero{height:62vh;min-height:360px}
   .pv-grid{grid-template-columns:1fr}
   .pv-copy{position:static}
   html:not(#t):not(#u) body .pv-form{grid-template-columns:1fr!important;padding:22px 18px!important}
