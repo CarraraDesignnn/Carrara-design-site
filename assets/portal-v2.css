@@ -1,0 +1,31 @@
+/* portal-v2: /private/ — quieter: no card boxes or buttons, smaller title, more space. */
+@font-face{font-family:'Carrara Mono';src:url(/fonts/carrara-mono-400.woff2) format('woff2');font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff}
+body.portal{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font-family:"Barlow","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.po-top{display:flex;justify-content:center;padding:clamp(32px,6vh,60px) 24px 0}
+.po-top img{display:block;width:60px;height:auto}
+.po-main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:900px;margin:0 auto;padding:clamp(40px,7vh,80px) 24px}
+.po-intro{text-align:center;margin:0 auto clamp(40px,7vh,72px)}
+.po-label{margin:0 0 16px;font-family:'Carrara Mono',ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.po-intro h1{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-style:italic;letter-spacing:-.015em;line-height:1.05;font-size:clamp(30px,3.6vw,46px)}
+.po-sub{margin:14px auto 0;max-width:42ch;font-size:16px;font-weight:300;line-height:1.55;color:rgba(255,255,255,.55)}
+.po-cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}
+.po-card{display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.po-img{display:block;overflow:hidden;border-radius:14px}
+.po-img img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.po-text{display:flex;flex-direction:column;gap:4px;padding-top:16px}
+.po-text strong{font-size:17px;font-weight:500;letter-spacing:-.005em}
+.po-text strong i{font-style:normal;display:inline-block;margin-left:6px;opacity:.5;transition:transform .3s,opacity .3s}
+.po-text span{font-size:14px;font-weight:300;line-height:1.45;color:rgba(255,255,255,.5)}
+@media (hover:hover){
+  .po-card:hover .po-img img{transform:scale(1.025)}
+  .po-card:hover .po-text strong i{transform:translateX(4px);opacity:1}
+}
+.po-card:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:14px}
+.po-foot{text-align:center;padding:0 24px clamp(28px,5vh,48px);font-family:'Carrara Mono',ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+@media (max-width:760px){
+  .po-cards{grid-template-columns:1fr;gap:32px}
+  .po-main{padding-top:40px}
+  .po-intro{margin-bottom:36px}
+}
