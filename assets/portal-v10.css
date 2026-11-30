@@ -1,4 +1,4 @@
-/* portal-v9: three photo cards (design, offer a car, Zennsport); prints as the one studio link. portal-v8: wider intro line. portal-v7: Client List form sits right on the portal; design session and offer-a-car cards below. portal-v6: titles stay on one line. portal-v5: card titles and studio links larger. portal-v4: bigger card titles; "Also from the studio" as a small two-link row. portal-v3: three choices (design session, Client List, offer a car) plus prints and Zennsport as quiet links. portal-v2: /private/ — quieter: no card boxes or buttons, smaller title, more space. */
+/* portal-v10: prints get their own section at the bottom. portal-v9: three photo cards (design, offer a car, Zennsport); prints as the one studio link. portal-v8: wider intro line. portal-v7: Client List form sits right on the portal; design session and offer-a-car cards below. portal-v6: titles stay on one line. portal-v5: card titles and studio links larger. portal-v4: bigger card titles; "Also from the studio" as a small two-link row. portal-v3: three choices (design session, Client List, offer a car) plus prints and Zennsport as quiet links. portal-v2: /private/ — quieter: no card boxes or buttons, smaller title, more space. */
 @font-face{font-family:'Carrara Mono';src:url(/fonts/carrara-mono-400.woff2) format('woff2');font-weight:400;font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;background:#000;color:#fff}
@@ -32,8 +32,19 @@ body.portal{min-height:100vh;min-height:100svh;display:flex;flex-direction:colum
 @media (hover:hover){.po-more-links a:hover{background:rgba(255,255,255,.07)}.po-more-links a:hover strong i{transform:translateX(4px);opacity:1}}
 .po-card:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:14px}
 .po-foot{text-align:center;padding:0 24px clamp(28px,5vh,48px);font-family:'Carrara Mono',ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+.po-prints{margin:clamp(56px,9vh,96px) auto 0;padding-top:32px;border-top:1px solid rgba(255,255,255,.1);text-align:center}
+.po-prints-card{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;text-align:left;max-width:980px;margin:0 auto}
+.po-prints-img{display:block;overflow:hidden;border-radius:14px}
+.po-prints-img img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.po-prints-text h2{margin:0 0 12px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-style:italic;letter-spacing:-.015em;font-size:clamp(24px,2.05vw,30px)}
+.po-prints-text p{margin:0;font-size:16px;font-weight:300;line-height:1.55;color:rgba(255,255,255,.6)}
+.po-prints-links{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.po-prints-links a{align-self:flex-start;color:#fff;text-decoration:none;font-size:15px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:3px}
+.po-prints-links a i{font-style:normal;display:inline-block;margin-left:4px;opacity:.6;transition:transform .3s}
+@media (hover:hover){.po-prints-img:hover img{transform:scale(1.025)}.po-prints-links a:hover{border-color:#fff}.po-prints-links a:hover i{transform:translateX(3px);opacity:1}}
 @media (max-width:1000px) and (min-width:761px){.po-cards{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){
+  .po-prints-card{grid-template-columns:1fr;gap:20px}
   .po-text strong{font-size:28px}
   .po-more-links{grid-template-columns:1fr;gap:10px}
   .po-cards{grid-template-columns:1fr;gap:32px}
