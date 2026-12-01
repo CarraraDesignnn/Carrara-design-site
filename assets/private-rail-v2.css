@@ -12,3 +12,21 @@ html body .po-top-rail .po-text>span{font-size:14px}
   html body .po-main .po-intro{margin-bottom:24px}
 }
 html body .po-main .po-intro{margin-bottom:clamp(24px,4vh,44px)}
+html body .po-main{padding-top:clamp(20px,3vh,32px)}
+/* v2: join form first again, made compact so the offers show without scrolling */
+html body .po-main .po-join{margin-bottom:clamp(28px,4vh,40px)}
+html body .po-join .po-form{padding:22px 24px}
+html body .po-join .po-form h2{font-size:clamp(22px,2vw,26px)}
+html body .po-join .po-form-sub{margin:6px 0 16px;font-size:14px;line-height:1.45}
+html body .po-join .po-fields{grid-template-columns:1fr 1fr;gap:8px}
+html body .po-join .po-field input{height:44px;font-size:16px}
+html body .po-join .pv-foot{margin-top:10px}
+html body .po-join .po-btn{height:44px}
+html body .po-main .po-cards.po-top-rail{margin-bottom:clamp(40px,7vh,72px)}
+@media (max-width:760px){
+  html body .po-main{padding-top:20px}
+  html body .po-top img{max-height:44px}
+  html body .po-join .po-form{padding:18px 16px}
+  html body .po-join .po-form-sub{font-size:13px}
+  html body .po-join .po-field input{padding:0 12px}
+}
