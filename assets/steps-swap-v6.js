@@ -38,7 +38,7 @@
       im.addEventListener('contextmenu',function(e){e.preventDefault()});
     });
     /* auto cycle */
-    var keys=Object.keys(SWAPS),idx=0,timer=null,resume=null,inView=false,busy=false,HOLD=3200,GAP=900,WAIT=5000;
+    var keys=Object.keys(SWAPS),idx=0,timer=null,resume=null,inView=false,busy=false,HOLD=2400,GAP=600,WAIT=4000;
     var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     function stop(){clearTimeout(timer);timer=null;keys.forEach(function(k){CTL[k].off()})}
     function step(){if(busy||!inView||document.hidden)return;var k=keys[idx%keys.length];idx++;
