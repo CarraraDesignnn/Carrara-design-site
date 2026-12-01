@@ -1,0 +1,14 @@
+/* private-rail-v1: the three offers sit above the join form as a compact sideways rail */
+html body .po-main .po-cards.po-top-rail{display:flex;gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 0 clamp(28px,4vh,40px);min-width:0;width:100%;padding-bottom:4px}
+html body .po-main .po-cards.po-top-rail::-webkit-scrollbar{display:none}
+html body .po-top-rail .po-card{flex:0 0 calc((100% - 2*clamp(14px,2vw,24px))/3);scroll-snap-align:start;min-width:0}
+html body .po-top-rail .po-img img{aspect-ratio:16/10}
+html body .po-top-rail .po-text{padding-top:12px;gap:4px}
+html body .po-top-rail .po-text strong{font-size:clamp(17px,1.5vw,21px);white-space:normal}
+html body .po-top-rail .po-text>span{font-size:14px}
+@media (max-width:760px){
+  html body .po-main .po-cards.po-top-rail{margin-left:-24px;margin-right:-24px;width:auto;padding:0 24px 4px;scroll-padding:0 24px}
+  html body .po-top-rail .po-card{flex:0 0 72vw}
+  html body .po-main .po-intro{margin-bottom:24px}
+}
+html body .po-main .po-intro{margin-bottom:clamp(24px,4vh,44px)}
