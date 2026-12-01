@@ -1,4 +1,4 @@
-/* portal-v13: request access first, four benefits in a 2x2 grid below. portal-v12: /client-list/ teaser cards and access request form. portal-v11: larger thank-you text. portal-v10: prints get their own section at the bottom. portal-v9: three photo cards (design, offer a car, Zennsport); prints as the one studio link. portal-v8: wider intro line. portal-v7: Client List form sits right on the portal; design session and offer-a-car cards below. portal-v6: titles stay on one line. portal-v5: card titles and studio links larger. portal-v4: bigger card titles; "Also from the studio" as a small two-link row. portal-v3: three choices (design session, Client List, offer a car) plus prints and Zennsport as quiet links. portal-v2: /private/ — quieter: no card boxes or buttons, smaller title, more space. */
+/* portal-v14: benefits as a swipeable card rail, like Featured Commissions. portal-v13: request access first, four benefits in a 2x2 grid below. portal-v12: /client-list/ teaser cards and access request form. portal-v11: larger thank-you text. portal-v10: prints get their own section at the bottom. portal-v9: three photo cards (design, offer a car, Zennsport); prints as the one studio link. portal-v8: wider intro line. portal-v7: Client List form sits right on the portal; design session and offer-a-car cards below. portal-v6: titles stay on one line. portal-v5: card titles and studio links larger. portal-v4: bigger card titles; "Also from the studio" as a small two-link row. portal-v3: three choices (design session, Client List, offer a car) plus prints and Zennsport as quiet links. portal-v2: /private/ — quieter: no card boxes or buttons, smaller title, more space. */
 @font-face{font-family:'Carrara Mono';src:url(/fonts/carrara-mono-400.woff2) format('woff2');font-weight:400;font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;background:#000;color:#fff}
@@ -89,3 +89,17 @@ body.portal{min-height:100vh;min-height:100svh;display:flex;flex-direction:colum
 .po-chip input:checked+span{background:#fff;color:#000;border-color:#fff}
 .po-chip input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:760px){.po-teaser{grid-template-columns:1fr!important;gap:32px!important}}
+.po-benefits{max-width:none!important;text-align:left}
+.po-benefits .po-more-label{text-align:center}
+.po-rail{display:flex;gap:clamp(14px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(24px,calc((100vw - 1180px)/2 + 24px)) 8px;margin:0 calc(50% - 50vw);-webkit-overflow-scrolling:touch}
+.po-rail::-webkit-scrollbar{display:none}
+.po-rcard{flex:0 0 clamp(230px,22vw,290px);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.po-rimg{display:block;overflow:hidden;border-radius:14px;margin-bottom:12px}
+.po-rimg img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.po-rcard strong{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-style:italic;letter-spacing:-.01em;font-size:clamp(18px,1.5vw,21px);line-height:1.15}
+.po-rcard>span:last-child{font-size:14.5px;font-weight:300;line-height:1.45;color:rgba(255,255,255,.55)}
+.po-rail:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media (min-width:1240px){.po-rail{justify-content:center}}
+@media (max-width:760px){.po-rcard{flex-basis:74vw}.po-rail{padding:0 24px 8px;margin:0 -24px}}
+body.portal{overflow-x:clip}
+.po-benefits{min-width:0;width:100%;box-sizing:border-box}.po-rail{min-width:0}
