@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap" />
-  <link rel="stylesheet" href="/assets/portal-v12.css" />
+  <link rel="stylesheet" href="/assets/portal-v13.css" />
 </head>
 <body class="portal">
   <header class="po-top"><a href="/" aria-label="Carrara Design"><img src="/logo.png" alt="Carrara Design" width="640" height="398"></a></header>
@@ -31,11 +31,6 @@
       <p class="po-label">By invitation</p>
       <h1>Private Client List</h1>
       <p class="po-sub">A private network of our clients worldwide, connecting the people we have designed for to buy, sell and trade exclusive vehicles off market.</p>
-    </div>
-    <div class="po-cards po-teaser" aria-label="What members receive">
-      <div class="po-card"><span class="po-img"><img src="/img/private/huayra-render-wide-1400.jpg" srcset="/img/private/huayra-render-wide-1000.jpg 1000w, /img/private/huayra-render-wide-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 30vw" width="1600" height="1200" alt="Pagani Huayra BC, rendered by Carrara Design" fetchpriority="high"></span><span class="po-text"><strong>Off-Market Cars</strong><span>Rare and highly specified cars from fellow clients, before they reach the market.</span></span></div>
-      <div class="po-card"><span class="po-img"><img src="/img/private/zennsport-1400.jpg" srcset="/img/private/zennsport-900.jpg 900w, /img/private/zennsport-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 30vw" width="1400" height="875" alt="Zennsport R Spyder" loading="lazy"></span><span class="po-text"><strong>Track and Driving</strong><span>Private track and driving experiences, starting with the Zennsport R Spyder.</span></span></div>
-      <div class="po-card"><span class="po-img"><img src="/img/private/cgt-1400.jpg" srcset="/img/private/cgt-900.jpg 900w, /img/private/cgt-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 30vw" width="1400" height="1050" alt="Shashi’s Carrera GT" loading="lazy"></span><span class="po-text"><strong>Studio News</strong><span>New commissions and projects, shared with members first.</span></span></div>
     </div>
     <section class="po-join po-apply" aria-labelledby="apply-h">
       <form class="po-form" data-pv method="POST" action="https://api.web3forms.com/submit">
@@ -48,11 +43,21 @@
           <label class="po-field"><span>Email</span><input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="Email"></label>
           <label class="po-field po-wide"><span>Your cars</span><textarea name="cars" rows="3" required placeholder="The cars you own or have on order"></textarea></label>
           <label class="po-field po-wide"><span>Have we designed a car for you?</span><input name="designed_with_us" placeholder="Car we designed for you (optional)"></label>
+          <label class="po-field po-wide"><span>A car you are selling</span><input name="car_to_sell" placeholder="A car you are thinking of selling (optional)"></label>
           <label class="po-field po-wide"><span>Referred by</span><input name="referred_by" placeholder="Referred by (optional)"></label>
         </div>
         <fieldset class="po-chips"><legend>Most interested in</legend><label class="po-chip"><input type="checkbox" name="interests" value="Buying"><span>Buying</span></label><label class="po-chip"><input type="checkbox" name="interests" value="Selling"><span>Selling</span></label><label class="po-chip"><input type="checkbox" name="interests" value="Design"><span>Design</span></label><label class="po-chip"><input type="checkbox" name="interests" value="Zennsport"><span>Zennsport</span></label><label class="po-chip"><input type="checkbox" name="interests" value="Events"><span>Events</span></label></fieldset>
         <div class="pv-foot"><button type="submit" class="po-btn">Request access</button></div>
       </form>
+    </section>
+    <section class="po-benefits" aria-labelledby="ben-h">
+      <p class="po-more-label" id="ben-h">What membership includes</p>
+      <div class="po-cards po-teaser">
+      <div class="po-card"><span class="po-img"><img src="/img/private/huayra-render-wide-1400.jpg" srcset="/img/private/huayra-render-wide-1000.jpg 1000w, /img/private/huayra-render-wide-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 45vw" width="1600" height="1200" alt="Pagani Huayra BC, rendered by Carrara Design" loading="lazy"></span><span class="po-text"><strong>First Look at Off-Market Cars</strong><span>Rare, highly specified cars from fellow clients, offered privately before they ever reach the market.</span></span></div>
+      <div class="po-card"><span class="po-img"><img src="/img/private/cgt-1400.jpg" srcset="/img/private/cgt-900.jpg 900w, /img/private/cgt-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 45vw" width="1400" height="1050" alt="Shashi’s Carrera GT" loading="lazy"></span><span class="po-text"><strong>A Discreet Way to Sell</strong><span>Offer your own car to a curated, worldwide circle of collectors, without a public listing.</span></span></div>
+      <div class="po-card"><span class="po-img"><img src="/img/private/zennsport-1400.jpg" srcset="/img/private/zennsport-900.jpg 900w, /img/private/zennsport-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 45vw" width="1400" height="875" alt="Zennsport R Spyder" loading="lazy"></span><span class="po-text"><strong>Track and Driving</strong><span>Private track and driving experiences, including developing the Zennsport R Spyder with us on the Nordschleife.</span></span></div>
+      <div class="po-card"><span class="po-img"><img src="/img/private/session-1400.jpg" srcset="/img/private/session-900.jpg 900w, /img/private/session-1400.jpg 1400w" sizes="(max-width:760px) 100vw, 45vw" width="1400" height="875" alt="Koenigsegg Gemera, rendered by Carrara Design" loading="lazy"></span><span class="po-text"><strong>First Access</strong><span>New commissions, studio news and Zennsport founder allocations, shared with members before anyone else.</span></span></div>
+      </div>
     </section>
   </main>
   <footer class="po-foot">Already invited? Use the link in your email.</footer>
