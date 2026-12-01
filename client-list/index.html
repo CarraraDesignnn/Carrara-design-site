@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap" />
-  <link rel="stylesheet" href="/assets/portal-v14.css" />
+  <link rel="stylesheet" href="/assets/portal-v15.css" />
 </head>
 <body class="portal">
   <header class="po-top"><a href="/" aria-label="Carrara Design"><img src="/logo.png" alt="Carrara Design" width="640" height="398"></a></header>
@@ -43,10 +43,10 @@
           <label class="po-field"><span>Email</span><input name="email" type="email" required autocomplete="email" inputmode="email" placeholder="Email"></label>
           <label class="po-field po-wide"><span>Your cars</span><textarea name="cars" rows="3" required placeholder="The cars you own or have on order"></textarea></label>
           <label class="po-field po-wide"><span>Have we designed a car for you?</span><input name="designed_with_us" placeholder="Car we designed for you (optional)"></label>
-          <label class="po-field po-wide"><span>A car you are selling</span><input name="car_to_sell" placeholder="A car you may sell (optional)"></label>
           <label class="po-field po-wide"><span>Referred by</span><input name="referred_by" placeholder="Referred by (optional)"></label>
         </div>
         <fieldset class="po-chips"><legend>Most interested in</legend><label class="po-chip"><input type="checkbox" name="interests" value="Buying"><span>Buying</span></label><label class="po-chip"><input type="checkbox" name="interests" value="Selling"><span>Selling</span></label><label class="po-chip"><input type="checkbox" name="interests" value="Design"><span>Design</span></label><label class="po-chip"><input type="checkbox" name="interests" value="Zennsport"><span>Zennsport</span></label><label class="po-chip"><input type="checkbox" name="interests" value="Events"><span>Events</span></label></fieldset>
+        <div class="po-sell" hidden><label class="po-field"><span>Which car are you selling?</span><input name="car_to_sell" placeholder="Which car are you selling?"></label></div>
         <div class="pv-foot"><button type="submit" class="po-btn">Request access</button></div>
       </form>
     </section>
@@ -62,5 +62,6 @@
   </main>
   <footer class="po-foot">Already invited? Use the link in your email.</footer>
   <script src="/assets/private-v6.js" defer></script>
+  <script>(function(){var c=document.querySelector('.po-chip input[value="Selling"]'),b=document.querySelector('.po-sell');if(!c||!b)return;c.addEventListener('change',function(){b.hidden=!c.checked;if(c.checked)b.querySelector('input').focus();else b.querySelector('input').value=''})})();</script>
 </body>
 </html>
