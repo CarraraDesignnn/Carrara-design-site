@@ -1,4 +1,4 @@
-/* portal-v10: prints get their own section at the bottom. portal-v9: three photo cards (design, offer a car, Zennsport); prints as the one studio link. portal-v8: wider intro line. portal-v7: Client List form sits right on the portal; design session and offer-a-car cards below. portal-v6: titles stay on one line. portal-v5: card titles and studio links larger. portal-v4: bigger card titles; "Also from the studio" as a small two-link row. portal-v3: three choices (design session, Client List, offer a car) plus prints and Zennsport as quiet links. portal-v2: /private/ — quieter: no card boxes or buttons, smaller title, more space. */
+/* portal-v11: larger thank-you text. portal-v10: prints get their own section at the bottom. portal-v9: three photo cards (design, offer a car, Zennsport); prints as the one studio link. portal-v8: wider intro line. portal-v7: Client List form sits right on the portal; design session and offer-a-car cards below. portal-v6: titles stay on one line. portal-v5: card titles and studio links larger. portal-v4: bigger card titles; "Also from the studio" as a small two-link row. portal-v3: three choices (design session, Client List, offer a car) plus prints and Zennsport as quiet links. portal-v2: /private/ — quieter: no card boxes or buttons, smaller title, more space. */
 @font-face{font-family:'Carrara Mono';src:url(/fonts/carrara-mono-400.woff2) format('woff2');font-weight:400;font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;background:#000;color:#fff}
@@ -69,5 +69,5 @@ body.portal{min-height:100vh;min-height:100svh;display:flex;flex-direction:colum
 .po-form.is-sending .po-btn{opacity:.5;pointer-events:none}
 .form-error{margin:12px 0 0;font-size:14px;color:#ff9b8f}.form-error a{color:inherit}
 .pv-done{padding:clamp(26px,3.4vw,40px);border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:center}
-.pv-done .body{margin:10px 0 0;font-size:15px;font-weight:300;color:rgba(255,255,255,.6)}
+.pv-done .body{margin:12px auto 0;max-width:46ch;line-height:1.55;font-size:17px;font-weight:300;color:rgba(255,255,255,.6)}
 @media (max-width:760px){.po-fields{grid-template-columns:1fr}}
