@@ -42,7 +42,7 @@ export async function onRequest(ctx) {
     .on('meta[property="og:image:alt"]', new Attr(name));
   if (p.featuredImage && p.featuredImage.url) {
     const u = new URL(p.featuredImage.url);
-    u.searchParams.set('width', '1200'); u.searchParams.set('height', '630'); u.searchParams.set('crop', 'center');
+    u.searchParams.set('width', '1200'); u.searchParams.set('height', '630'); u.searchParams.set('crop', 'center'); u.searchParams.set('format', 'pjpg');
     rw = rw.on('meta[property="og:image"]', new Attr(u.toString()))
            .on('meta[name="twitter:image"]', new Attr(u.toString()));
   }
