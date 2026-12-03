@@ -47,7 +47,7 @@
   <link rel="stylesheet" href="/assets/type-v5.css" />
   <link rel="stylesheet" href="/assets/header-v4.css" />
 <link rel="stylesheet" href="/assets/shop-grid-v1.css" />
-<link rel="stylesheet" href="/assets/models-v1.css" />
+<link rel="stylesheet" href="/assets/models-v2.css" />
 </head>
 <body>
   <header class="header page-header is-solid">
@@ -58,7 +58,8 @@
   <main>
     <section class="shop-page drop-page" aria-labelledby="shop-title" data-drop-shop>
       <div class="wrap">
-        <div class="drop-top">
+        <div class="drop-top" id="serafino">
+        <nav class="shop-jump" aria-label="Collections"><a href="#serafino">The Serafino Collection</a><a href="#scale-models">Scale Models</a></nav>
         <header class="drop-intro">
           <p class="eyebrow">Limited editions</p>
           <h1 id="shop-title" class="h2">Limited Prints</h1>
@@ -66,14 +67,23 @@
         </header>
         <div class="drop-current" data-drop-current aria-live="polite"><div class="drop-feature drop-skel"><div class="drop-media"></div><div class="drop-info"><span></span><span></span><span></span></div></div></div>
         </div>
-        <section class="mdl-shop" aria-labelledby="models-head">
-          <p class="eyebrow">Official scale models</p>
-          <h2 class="h3" id="models-head">Our Designs, in Miniature</h2>
-          <p class="body">Cars we designed, from liveries to full specifications, that became official scale models. Sourced to order, in every scale available.</p>
-          <ul class="mdl-grid">
-            <li><a class="mdl-card" href="/shop/models/porsche-935-jagermeister/"><span class="mdl-card-img"><img src="/img/models/935-jager-1-18-800.jpg" alt="Porsche 935/19 Jägermeister #71 scale model" width="800" height="600" loading="lazy"></span><strong>Porsche 935/19 Jägermeister #71 <i aria-hidden="true">→</i></strong><span>1/64, 1/43, 1/18 and 1/8 · From $59</span></a></li>
-          </ul>
-        </section>
+        <section class="mdl-shop drop-top" id="scale-models" aria-labelledby="models-head"><div class="drop-current is-pair">
+          <header class="drop-pair-head">
+            <p class="drop-kicker">Official scale models · Sourced to order</p>
+            <h2 class="drop-pair-title" id="models-head">Our Designs, in Miniature</h2>
+            <p class="drop-pair-sub">Cars we designed, from liveries to full specifications, that became official scale models. Sourced to order, in every scale available.</p>
+          </header>
+          <div class="drop-pair mdl-pair">
+            <article class="drop-feature drop-card">
+              <a class="drop-media drop-link" href="/shop/models/porsche-935-jagermeister/" aria-label="View Porsche 935/19 Jägermeister #71"><img src="/img/models/935-jager-1-18-800.jpg" srcset="/img/models/935-jager-1-18-800.jpg 800w, /img/models/935-jager-1-18.jpg 1600w" sizes="(max-width: 900px) 100vw, 40vw" alt="Porsche 935/19 Jägermeister #71 scale model" loading="lazy" decoding="async"><span class="drop-view">View details</span></a>
+              <div class="drop-info">
+                <h3 class="drop-title"><a href="/shop/models/porsche-935-jagermeister/">Porsche 935/19 Jägermeister #71</a></h3>
+                <p class="drop-meta"><span class="drop-price">From $59</span><span class="drop-edition">1/64 to 1/8</span></p>
+                <a class="btn btn-light drop-add" href="/shop/models/porsche-935-jagermeister/">Choose a scale</a>
+              </div>
+            </article>
+          </div>
+        </div></section>
         <section class="drop-next" id="notify" data-drop-next aria-labelledby="next-head">
           <div><p class="eyebrow">Don’t miss the next one</p><h2 class="h3" id="next-head" data-next-head>New prints are on the way</h2><div data-cd-slot></div></div>
           <div class="drop-next-form"><p class="body">Get an email the moment new prints go live.</p><div data-wl-slot></div></div>
