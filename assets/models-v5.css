@@ -1,0 +1,49 @@
+/* models-v1: official scale model pages (inquire to order) */
+.mdl .pp-main{aspect-ratio:4/3}
+.mdl .pp-slide{flex:0 0 100%;height:100%;scroll-snap-align:start}
+.mdl .pp-slide img{width:100%;height:100%;object-fit:cover;display:block}
+.mdl .pp-thumb{aspect-ratio:4/3;width:84px}
+.mdl .pp-thumb.is-on{opacity:1;border-color:currentColor}
+.mdl-scale{display:block;margin:18px 0 18px}
+.mdl-scale>span{display:block;font-family:var(--mono,ui-monospace,monospace);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.mdl-select{position:relative;max-width:420px}
+.mdl-select select{appearance:none;-webkit-appearance:none;width:100%;height:52px;padding:0 44px 0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:inherit;font:inherit;font-size:16px;cursor:pointer}
+.mdl-select select option{color:#000}
+.mdl-select::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none;opacity:.7}
+.theme-light .mdl-select select{border-color:rgba(0,0,0,.2)}
+.mdl .drop-meta{margin-top:18px}
+.mdl-form{display:none;max-width:420px;margin-top:14px;gap:8px}
+.mdl-form.is-open{display:grid}
+.mdl-form input,.mdl-form textarea{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:inherit;font:inherit;font-size:16px}
+.mdl-form textarea{height:84px;padding:12px 14px;resize:vertical}
+.theme-light .mdl-form input,.theme-light .mdl-form textarea{border-color:rgba(0,0,0,.2)}
+.mdl-form .hp{position:absolute;left:-9999px}
+.mdl-done{max-width:420px;margin-top:14px;display:none}
+.mdl-done.is-on{display:block}
+.mdl .drop-add{max-width:420px;width:100%}
+/* shop page: scale models reuse the drop card markup; jump links */
+html body .drop-top.mdl-shop{min-height:0;padding:clamp(56px,8vw,104px) 0 0;margin:0}
+.mdl-shop{scroll-margin-top:40px}
+#serafino{scroll-margin-top:0}
+html body .mdl-pair .drop-media{background:#fff}
+html body .mdl-pair .drop-media img{object-fit:contain!important;object-position:center}
+.mdl-pair a.drop-add{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.shop-jump{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(24px,3vw,36px)}
+.shop-jump a{display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:inherit;text-decoration:none;font-family:"Carrara Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s}
+.shop-jump a:hover{background:#fff;color:#000}
+.theme-light .shop-jump a{border-color:rgba(0,0,0,.25)}
+.theme-light .shop-jump a:hover{background:#000;color:#fff}
+html{scroll-behavior:smooth}
+/* v4: single-scale pages (wider gallery) and the real-car photo grid */
+.mdl-wide .pp-main{aspect-ratio:16/9;background:#fff}
+.mdl-wide .pp-thumb{aspect-ratio:16/9;width:96px}
+.mdl-real{margin:clamp(64px,9vw,120px) 0 0}
+.mdl-real .pj-h2{margin:8px 0 clamp(20px,3vw,32px)}
+.mdl-real-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.mdl-real-grid figure{margin:0;border-radius:14px;overflow:hidden;background:#111}
+.mdl-real-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.mdl-real-wide{grid-column:1/-1;aspect-ratio:2.2/1}
+.mdl-real-tile{aspect-ratio:3/2}
+@media (max-width:760px){.mdl-real-grid{grid-template-columns:1fr 1fr}.mdl-real-wide{aspect-ratio:16/9}}
+.mdl-real-one{margin:14px 0 0;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:#111}
+.mdl-real-one img{width:100%;height:100%;object-fit:cover;display:block}
