@@ -1,0 +1,9 @@
+/* seen-on-v1: small "As seen on Porsche Sonderwunsch" link on project pages */
+.seen-on{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 clamp(14px,2vw,22px);padding:16px 20px;border:1px solid rgba(255,255,255,.16);border-radius:14px;color:inherit;text-decoration:none;transition:border-color .3s,background .3s}
+.seen-on:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.03)}
+.seen-on-k{font-family:"Carrara Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-right:12px}
+.seen-on-n{font-family:var(--display,"Helvetica Neue",Helvetica,Arial,sans-serif);font-weight:700;font-style:italic;font-size:clamp(17px,1.6vw,21px)}
+.seen-on-a{font-family:"Carrara Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+.theme-light .seen-on{border-color:rgba(0,0,0,.14)}
+.theme-light .seen-on:hover{border-color:rgba(0,0,0,.35);background:rgba(0,0,0,.02)}
+.pj .seen-on{max-width:1040px;margin:clamp(40px,6vh,64px) auto 0;width:calc(100% - 2*var(--pad,24px))}
