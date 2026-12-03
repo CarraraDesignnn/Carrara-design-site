@@ -1,0 +1,2 @@
+/* inquire-fit-v1: the inquiry form grows with its content on short screens, with room before the footer */
+html body .panel.inquire{height:auto!important;max-height:none!important;min-height:100svh;overflow:visible;padding-bottom:clamp(56px,10vh,120px)!important}
