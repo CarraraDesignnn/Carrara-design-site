@@ -1,0 +1,7 @@
+/* models-btn-v1: scale model card buttons are quiet outlines, and line up at the bottom of each card. */
+.mdl-pair .drop-card{display:flex;flex-direction:column}
+.mdl-pair .drop-info{display:flex;flex-direction:column;flex:1}
+.mdl-pair .drop-info .drop-add{margin-top:auto}
+.mdl-pair a.drop-add,.mdl-pair a.drop-add.btn-light{background:transparent!important;color:inherit!important;border:1px solid currentColor!important;box-shadow:none!important;min-height:42px;padding:0 12px;font-size:10px;letter-spacing:.18em;opacity:.85;transition:opacity .2s,background .2s}
+.mdl-pair a.drop-add:hover{opacity:1;background:rgba(127,127,127,.12)!important}
+.mdl-pair .drop-meta{margin-bottom:14px}
