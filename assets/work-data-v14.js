@@ -48,7 +48,7 @@ window.ARCHIVE=[
   ],
   "source": "https://carrara.design/work/caribou-ford-gt/",
   "story": [
-   "Caribou Metallic was a standard Ford colour of the era, offered on everything from the Fusion to the F-150, yet almost no one chose it, even on the GT.",
+   "Caribou Metallic was a standard Ford colour of the era, found on everything from the Fusion to the F-150, and rare even there.",
    "Over a few months we kept seeing it everywhere, and our client was finally convinced to order her Carbon Series that way. It remains the only Ford GT in Caribou."
   ]
  },
