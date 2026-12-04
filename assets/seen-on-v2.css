@@ -1,0 +1,8 @@
+/* seen-on-v2: a quiet press-style credit under the title in the hero: "As seen on  Porsche Sonderwunsch ↗" */
+.seen-on2{display:inline-flex;align-items:baseline;gap:10px;margin-top:16px;color:inherit;text-decoration:none;pointer-events:auto}
+.seen-on2-k{font-family:"Carrara Mono",ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.65}
+.seen-on2-n{font-size:14px;letter-spacing:.01em;border-bottom:1px solid currentColor;padding-bottom:2px;opacity:.95;transition:opacity .25s}
+.seen-on2-a{font-size:12px;opacity:.7;transition:transform .25s}
+.seen-on2:hover .seen-on2-a{transform:translate(2px,-2px)}
+.seen-on2:hover .seen-on2-n{opacity:1}
+.art-hero-copy .seen-on2,.pj-hero .seen-on2{color:#fff}
