@@ -1,4 +1,4 @@
-/* live-v2: loads the VDO.Ninja feed; tap = full screen (landscape on phones), desktop = pop-out window that fills the screen. */
+/* live-v3: loads the VDO.Ninja feed; tap = full screen (landscape on phones), desktop = pop-out window that fills the screen. */
 (function(){
   var FEED=document.getElementById('feed').getAttribute('data-src');
   var stage=document.getElementById('stage'),feed=document.getElementById('feed'),tap=document.getElementById('tap'),close=document.getElementById('close');
