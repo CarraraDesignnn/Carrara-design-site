@@ -1,6 +1,6 @@
-/* live-v1: loads the VDO.Ninja feed; tap = full screen (landscape on phones), desktop = pop-out window that fills the screen. */
+/* live-v2: loads the VDO.Ninja feed; tap = full screen (landscape on phones), desktop = pop-out window that fills the screen. */
 (function(){
-  var FEED='https://vdo.ninja/?view=AdvancedConfiguration986R&cleanoutput';
+  var FEED=document.getElementById('feed').getAttribute('data-src');
   var stage=document.getElementById('stage'),feed=document.getElementById('feed'),tap=document.getElementById('tap'),close=document.getElementById('close');
   var solo=/[?&]full\b/.test(location.search);
   var touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
