@@ -1,0 +1,47 @@
+/* live-v1: private live viewport page */
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:#f2f2f0}
+body.lv{min-height:100vh;min-height:100svh;font-family:"Barlow","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+.lv-logo{display:block;width:54px;height:auto}
+.lv-top{display:flex;justify-content:center;padding:clamp(24px,4.5vh,44px) 20px 0}
+.lv-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:clamp(16px,3vh,32px) clamp(14px,4vw,48px) clamp(24px,5vh,48px)}
+.lv-head{width:100%;display:flex;justify-content:center;margin-bottom:clamp(14px,2.4vh,22px)}
+.lv-kicker{margin:0;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(242,242,240,.62);display:flex;align-items:center;gap:10px}
+.lv-dot{width:7px;height:7px;border-radius:50%;background:#e0392f;box-shadow:0 0 0 0 rgba(224,57,47,.6);animation:lvp 2s infinite}
+@keyframes lvp{0%{box-shadow:0 0 0 0 rgba(224,57,47,.55)}70%{box-shadow:0 0 0 9px rgba(224,57,47,0)}100%{box-shadow:0 0 0 0 rgba(224,57,47,0)}}
+.lv-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 220px);border-radius:14px;overflow:hidden;background:#0b0b0b;border:1px solid rgba(255,255,255,.08)}
+@supports not (aspect-ratio:16/9){.lv-stage{height:56.25vw}}
+.lv-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0b0b0b}
+.lv-tap{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;padding:0;background:transparent;cursor:zoom-in;display:flex;align-items:flex-end;justify-content:center;-webkit-tap-highlight-color:transparent}
+.lv-hint{margin-bottom:16px;padding:8px 14px;border-radius:999px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);transition:opacity .4s}
+.lv-stage:hover .lv-hint{opacity:1}
+.lv-stage.calm .lv-hint{opacity:0}
+.lv-stage.calm:hover .lv-hint{opacity:1}
+.lv-close{display:none;position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.5);color:#fff;font:300 24px/1 "Barlow",sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lv-note{margin:16px 0 0;font-size:12px;color:rgba(242,242,240,.38);text-align:center;max-width:420px;line-height:1.5}
+
+/* full: browser full screen, the iPhone fallback, and the desktop pop-out window */
+.lv-stage.is-full{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-height:none;aspect-ratio:auto;border-radius:0;border:0;z-index:50;background:#000}
+.lv-stage.is-full .lv-tap{display:none}
+.lv-stage.is-full .lv-close{display:block}
+.lv-stage:fullscreen{width:100vw;height:100vh;max-height:none;border-radius:0;border:0}
+.lv-stage:fullscreen .lv-tap{display:none}
+.lv-stage:fullscreen .lv-close{display:block}
+/* phone held upright: turn the picture sideways so it fills the screen in landscape */
+@media (orientation:portrait) and (max-width:900px){
+  .lv-stage.is-full.rot{inset:auto;top:50%;left:50%;width:100vh;width:100dvh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}
+}
+body.lv-solo .lv-top,body.lv-solo .lv-head,body.lv-solo .lv-note{display:none}
+body.lv-solo .lv-main{padding:0;max-width:none}
+
+/* password gate */
+.lv-gate{justify-content:center;align-items:center}
+.lv-gate-box{width:100%;max-width:360px;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.lv-gate .lv-logo{width:60px;margin-bottom:34px}
+.lv-gate h1{margin:10px 0 28px;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-style:italic;font-weight:700;font-size:clamp(26px,6vw,34px);letter-spacing:-.01em}
+.lv-form{width:100%;display:flex;flex-direction:column;gap:12px}
+.lv-form input{width:100%;height:50px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:400 16px "Barlow",sans-serif;text-align:center;outline:none}
+.lv-form input:focus{border-color:rgba(255,255,255,.6)}
+.lv-form button{height:50px;border-radius:999px;border:1px solid #fff;background:#fff;color:#000;font:500 11px "Barlow",sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+.lv-err{margin:14px 0 0;font-size:13px;color:#e8877f}
+.lv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
