@@ -37,9 +37,11 @@ html.theme-light .lv-theme .t-moon{opacity:0;transform:rotate(90deg) scale(.6)}
 body.is-live .lv-dot{background:#e0392f;border-color:#e0392f;opacity:1;animation:lvp 2s infinite}
 @keyframes lvp{0%{box-shadow:0 0 0 0 rgba(224,57,47,.55)}70%{box-shadow:0 0 0 9px rgba(224,57,47,0)}100%{box-shadow:0 0 0 0 rgba(224,57,47,0)}}
 
-.lv-stage{position:relative;width:min(100%,calc((100svh - 190px) * 16 / 9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:background .45s}
+.lv-stage{--t:.055;--ar:1.7778;position:relative;width:min(100%,calc((100svh - 190px) * var(--ar)));aspect-ratio:var(--ar);container-type:size;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:background .45s}
 @supports not (aspect-ratio:16/9){.lv-stage{height:56.25vw}}
-.lv-stage iframe{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;display:block;background:transparent}
+.lv-frame{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:min(100cqw,calc(100cqh * var(--ar)));aspect-ratio:var(--ar);overflow:hidden}
+/* the top strip of the shared window (its title bar) is cropped off */
+.lv-frame iframe{position:absolute;left:0;width:100%;height:calc(100% / (1 - var(--t)));top:calc(-100% * var(--t) / (1 - var(--t)));border:0;display:block;background:transparent}
 body.is-live .lv-stage{background:#000}
 .lv-wait{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none;transition:opacity .6s ease;text-align:center;padding:20px}
 .lv-wait p{margin:0;font-family:"Barlow","Helvetica Neue",Arial,sans-serif;font-weight:300;font-size:clamp(18px,2.2vw,30px);letter-spacing:.01em;color:var(--fg);opacity:.28}
@@ -104,7 +106,7 @@ body.is-loading .lv-load{opacity:1;visibility:visible;transition:opacity .35s ea
   <main class="lv-main">
     <p class="lv-kicker"><span class="lv-dot" aria-hidden="true"></span>Live from the studio</p>
     <div class="lv-stage" id="stage">
-      <iframe id="feed" src="https://vdo.ninja/?view=AdvancedConfiguration986R&amp;cleanoutput&amp;transparent&amp;scale=100&amp;videobitrate=15000&amp;noaudio" playsinline title="Live viewport" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <div class="lv-frame"><iframe id="feed" src="https://vdo.ninja/?view=AdvancedConfiguration986R&amp;cleanoutput&amp;transparent&amp;scale=100&amp;videobitrate=15000&amp;noaudio" playsinline title="Live viewport" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
       <div class="lv-wait" aria-live="polite"><p>Your session is about to begin</p></div>
       <div class="lv-load" aria-hidden="true"><div class="lv-ring"></div></div>
       <button class="lv-tap" id="tap" type="button" aria-label="Watch full screen"></button>
@@ -128,6 +130,12 @@ body.is-loading .lv-load{opacity:1;visibility:visible;transition:opacity .35s ea
   if(!feed.getAttribute('src'))feed.src=feed.getAttribute('data-src');
   var loadT=null,isLive=false;
 
+  // match the box to the stream's shape (after the crop) so the picture fills it with no bars
+  var CROP=parseFloat(getComputedStyle(stage).getPropertyValue('--t'))||0;
+  window.addEventListener('message',function(e){
+    if(e.source!==feed.contentWindow||!e.data||e.data.action!=='aspect-ratio')return;
+    var a=parseFloat(e.data.value);if(!(a>0.3&&a<5))return;var n=a/(1-CROP),c=parseFloat(stage.style.getPropertyValue('--ar'))||0;if(Math.abs(n-c)/n>0.015)stage.style.setProperty('--ar',n.toFixed(4));
+  });
   function live(on){
     on=!!on;
     if(on&&!isLive){ // just connected: cover the first few seconds while the picture sharpens
