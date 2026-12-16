@@ -95,7 +95,7 @@ html:not(.theme-light) .lv-form input{border-color:rgba(255,255,255,.22)}
 /* loader shown while the stream sharpens up after it connects */
 .lv-load{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#050505;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s;pointer-events:none}
 body.is-loading .lv-load{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
-.lv-ring{position:relative;width:clamp(76px,7vw,104px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.lv-ring{position:relative;width:clamp(44px,4vw,60px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
 .lv-ring::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,rgba(0,146,70,0) 0deg,#009246 70deg,rgba(255,255,255,.9) 150deg,#ce2b37 230deg,rgba(206,43,55,0) 330deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lvspin 2.6s linear infinite}
 .lv-ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.06)}
 .lv-ring img{width:46%;height:auto;opacity:.92;animation:lvbreath 2.8s ease-in-out infinite}
@@ -104,11 +104,6 @@ body.is-loading .lv-load{opacity:1;visibility:visible;transition:opacity .35s ea
 .lv-load em{position:absolute;bottom:clamp(18px,7%,48px);left:0;right:0;text-align:center;font-style:normal;font-weight:300;font-size:clamp(13px,1.2vw,16px);letter-spacing:.02em;color:#f2f2f0;opacity:.3}
 @media (prefers-reduced-motion:reduce){.lv-ring::before{animation-duration:4s}.lv-ring img{animation:none}}
 
-/* logo moves to the bottom, a little larger; the header keeps only the light/dark switch */
-body.lv:not(.lv-gate) .lv-top{padding-top:clamp(14px,2.2vh,24px)}
-.lv-foot .lv-logos{display:block}
-.lv-foot .lv-logo{width:68px;margin:0 auto;opacity:.95}
-.lv-foot a{display:inline-block}
 
 </style>
 </head>
