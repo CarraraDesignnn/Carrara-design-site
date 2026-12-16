@@ -73,3 +73,5 @@ html:not(.theme-light) .lv-form input{border-color:rgba(255,255,255,.22)}
 .lv-form button{height:50px;border-radius:999px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);font:500 11px "Barlow",sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
 .lv-err{margin:14px 0 0;font-size:13px;color:#d9655b}
 .lv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lv-foot span,.lv-foot a{white-space:nowrap}
+@media (max-width:520px){.lv-foot .f-mid,.lv-foot i.f-mid{display:none}}

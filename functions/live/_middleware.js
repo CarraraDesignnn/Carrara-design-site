@@ -21,7 +21,7 @@ function gate(url, wrong) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap" />
-  <link rel="stylesheet" href="/assets/live-v2.css" />
+  <link rel="stylesheet" href="/assets/live-v3.css" />
 </head>
 <body class="lv lv-gate">
   <header class="lv-top">
@@ -38,7 +38,7 @@ function gate(url, wrong) {
     </form>
     <p class="lv-err" ${wrong ? '' : 'hidden'}>That password isn’t right. Please try again.</p>
   </main></div>
-  <footer class="lv-foot"><span>Carrara Design</span><i aria-hidden="true"></i><span>Private Session</span><i aria-hidden="true"></i><a href="https://carrara.design/">carrara.design</a></footer>
+  <footer class="lv-foot"><span>Carrara Design</span><i aria-hidden="true"></i><span class="f-mid">Private Session</span><i class="f-mid" aria-hidden="true"></i><a href="https://carrara.design/">carrara.design</a></footer>
   <script src="/assets/live-v4.js"></script>
 </body></html>`;
 }
