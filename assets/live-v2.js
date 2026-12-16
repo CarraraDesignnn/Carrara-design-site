@@ -5,6 +5,7 @@
   var solo=/[?&]full\b/.test(location.search);
   var touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
   feed.src=FEED;
+  if(!touch&&!solo)tap.querySelector('.lv-hint').textContent='Click to watch full screen';
   setTimeout(function(){stage.classList.add('calm')},4000);
 
   function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
