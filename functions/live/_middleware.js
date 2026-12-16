@@ -21,14 +21,14 @@ function gate(url, wrong) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&display=swap" />
-  <link rel="stylesheet" href="/assets/live-v4.css" />
+  <link rel="stylesheet" href="/assets/live-v5.css" />
 </head>
 <body class="lv lv-gate">
   <header class="lv-top">
     <button class="lv-theme" id="theme" type="button" aria-label="Switch light or dark mode"><svg class="t-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="t-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
   </header>
   <div class="lv-gate-wrap"><main class="lv-gate-box">
-    <span class="lv-logos"><img class="lv-logo l-light" src="/logo.png" alt="Carrara Design" width="640" height="398"><img class="lv-logo l-dark" src="/logo-dark.png" alt="" width="640" height="398" aria-hidden="true"></span>
+    <span class="lv-logos"><img class="lv-logo l-light" src="/logo.png" alt="Carrara Design" width="640" height="398"><img class="lv-logo l-dark" src="/logo-grey.png" alt="" width="640" height="398" aria-hidden="true"></span>
     <p class="lv-kicker">Private session</p>
     <h1>Beyond the Configurator</h1>
     <form method="POST" action="${action}" class="lv-form">
@@ -38,7 +38,7 @@ function gate(url, wrong) {
     </form>
     <p class="lv-err" ${wrong ? '' : 'hidden'}>That password isn’t right. Please try again.</p>
   </main></div>
-  <footer class="lv-foot"><span>Carrara Design</span><i aria-hidden="true"></i><span class="f-mid">Private Session</span><i class="f-mid" aria-hidden="true"></i><a href="https://carrara.design/">carrara.design</a></footer>
+  <footer class="lv-foot">© 2026 <a href="https://carrara.design/">Carrara Design</a></footer>
   <script src="/assets/live-v4.js"></script>
 </body></html>`;
 }
