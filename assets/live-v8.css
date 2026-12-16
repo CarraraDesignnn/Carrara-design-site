@@ -79,3 +79,9 @@ body.is-loading .lv-load{opacity:1;visibility:visible;transition:opacity .35s ea
 @keyframes lvbreath{50%{opacity:.55}}
 .lv-load em{position:absolute;bottom:clamp(18px,7%,48px);left:0;right:0;text-align:center;font-style:normal;font-weight:300;font-size:clamp(13px,1.2vw,16px);letter-spacing:.02em;color:#f2f2f0;opacity:.3}
 @media (prefers-reduced-motion:reduce){.lv-ring::before{animation-duration:4s}.lv-ring img{animation:none}}
+
+/* logo moves to the bottom, a little larger; the header keeps only the light/dark switch */
+body.lv:not(.lv-gate) .lv-top{padding-top:clamp(14px,2.2vh,24px)}
+.lv-foot .lv-logos{display:block}
+.lv-foot .lv-logo{width:68px;margin:0 auto;opacity:.95}
+.lv-foot a{display:inline-block}
