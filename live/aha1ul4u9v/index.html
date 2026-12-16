@@ -97,6 +97,19 @@ body.is-loading .lv-load{opacity:1;visibility:visible;transition:opacity .35s ea
 @media (prefers-reduced-motion:reduce){.lv-ring::before{animation-duration:4s}.lv-ring img{animation:none}}
 
 
+
+/* camera: saves a full-resolution still of the viewport */
+.lv-snap{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:6;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s linear .4s,background .2s,transform .15s}
+.lv-snap svg{width:18px;height:18px}
+body.is-live:not(.is-loading) .lv-snap{opacity:.85;visibility:visible;transition:opacity .4s,background .2s,transform .15s}
+.lv-snap:hover{opacity:1;background:rgba(0,0,0,.65)}
+.lv-snap:active{transform:scale(.92)}
+.lv-snap.busy{pointer-events:none;opacity:.5}
+.lv-flash{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none}
+.lv-flash.go{animation:lvflash .45s ease-out}
+@keyframes lvflash{0%{opacity:.55}100%{opacity:0}}
+.lv-toast{position:absolute;right:max(62px,calc(env(safe-area-inset-right) + 62px));bottom:max(20px,calc(env(safe-area-inset-bottom) + 20px));z-index:6;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;letter-spacing:.02em;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lv-toast.show{opacity:1;transform:none}
 </style>
 </head>
 <body class="lv">
@@ -110,6 +123,9 @@ body.is-loading .lv-load{opacity:1;visibility:visible;transition:opacity .35s ea
       <div class="lv-wait" aria-live="polite"><p>Your session is about to begin</p></div>
       <div class="lv-load" aria-hidden="true"><div class="lv-ring"></div></div>
       <button class="lv-tap" id="tap" type="button" aria-label="Watch full screen"></button>
+      <div class="lv-flash" id="flash"></div>
+      <span class="lv-toast" id="toast">Saved</span>
+      <button class="lv-snap" id="snap" type="button" aria-label="Save a screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/></svg></button>
       <button class="lv-close" id="close" type="button" aria-label="Exit full screen">×</button>
     </div>
   </main>
@@ -155,6 +171,45 @@ body.is-loading .lv-load{opacity:1;visibility:visible;transition:opacity .35s ea
   setInterval(function(){try{feed.contentWindow.postMessage({getStats:true},'*')}catch(e){}},5000);
 
   function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+  // camera: ask the player for the current full-resolution frame, crop the top bar off, save it
+  var snap=document.getElementById('snap'),flash=document.getElementById('flash'),toast=document.getElementById('toast'),snapT=null,toastT=null;
+  var SID='AdvancedConfiguration986R';
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('show')},1800)}
+  function stamp(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+'.'+p(d.getMinutes())+'.'+p(d.getSeconds())}
+  function save(url){
+    var img=new Image();
+    img.onload=function(){
+      var cut=Math.round(img.naturalHeight*CROP),c=document.createElement('canvas');
+      c.width=img.naturalWidth;c.height=img.naturalHeight-cut;
+      c.getContext('2d').drawImage(img,0,-cut);
+      c.toBlob(function(b){
+        if(!b){say('Couldn’t save');return}
+        var name='Carrara Design '+stamp()+'.png',file=null;
+        try{file=new File([b],name,{type:'image/png'})}catch(e){}
+        if(touch&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
+          navigator.share({files:[file]}).catch(function(){});
+        }else{
+          var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
+          setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
+          say('Saved');
+        }
+      },'image/png');
+    };
+    img.onerror=function(){say('Couldn’t save')};
+    img.src=url;
+  }
+  window.addEventListener('message',function(e){
+    if(e.source!==feed.contentWindow||!e.data||e.data.type!=='frame'||!snapT)return;
+    clearTimeout(snapT);snapT=null;snap.classList.remove('busy');
+    if(typeof e.data.frame==='string')save(e.data.frame);else say('Couldn’t save');
+  });
+  snap.addEventListener('click',function(ev){
+    ev.stopPropagation();if(snapT)return;
+    snap.classList.add('busy');flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');
+    try{feed.contentWindow.postMessage({getSnapshotByStreamID:SID},'*')}catch(e){}
+    snapT=setTimeout(function(){snapT=null;snap.classList.remove('busy');say('Couldn’t save, try again')},4000);
+  });
+
   function goFull(){
     var r=stage.requestFullscreen||stage.webkitRequestFullscreen;
     if(r){try{var p=r.call(stage,{navigationUI:'hide'});var lock=function(){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(function(){})}catch(e){}};if(p&&p.then)p.then(lock,fallback);else lock();return}catch(e){}}
