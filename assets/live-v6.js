@@ -1,4 +1,4 @@
-/* live-v5: adds a short branded loading screen when the stream connects.
+/* live-v6: loader lasts 8s. live-v5: adds a short branded loading screen when the stream connects.
    live-v4: theme switch; loads the VDO.Ninja feed and shows a waiting state until the stream connects;
    tap = full screen (landscape on phones), desktop = pop-out window that fills the screen. */
 (function(){
@@ -17,7 +17,7 @@
     on=!!on;
     if(on&&!isLive){ // just connected: cover the first few seconds while the picture sharpens
       document.body.classList.add('is-loading');clearTimeout(loadT);
-      loadT=setTimeout(function(){document.body.classList.remove('is-loading')},5000);
+      loadT=setTimeout(function(){document.body.classList.remove('is-loading')},8000);
     }
     if(!on){clearTimeout(loadT);document.body.classList.remove('is-loading')}
     isLive=on;document.body.classList.toggle('is-live',on);
