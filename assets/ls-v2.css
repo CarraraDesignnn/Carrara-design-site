@@ -1,4 +1,4 @@
-/* ls-v1: Live Specification Session page */
+/* ls-v2: Live Specification Session page */
 .ls{--fg:#f2f2f0;--mute:rgba(242,242,240,.62);--faint:rgba(242,242,240,.38);--line:rgba(255,255,255,.12);--card:#0c0c0c;--btn-bg:#f2f2f0;--btn-fg:#000;color:var(--fg);font-family:"Barlow","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 html.theme-light .ls{--fg:#101010;--mute:rgba(16,16,16,.62);--faint:rgba(16,16,16,.4);--line:rgba(0,0,0,.1);--card:#ecece9;--btn-bg:#101010;--btn-fg:#fff}
 .ls *{box-sizing:border-box}
@@ -13,7 +13,7 @@ html.theme-light .ls{--fg:#101010;--mute:rgba(16,16,16,.62);--faint:rgba(16,16,1
 .ls-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#000}
 .ls-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.04);animation:lszoom 14s ease-out forwards}
 @keyframes lszoom{to{transform:scale(1)}}
-.ls-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.88) 100%)}
+.ls-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.9) 100%)}
 .ls-hero-copy{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px) clamp(48px,9vh,96px);color:#f2f2f0}
 .ls-hero-copy h1{color:#fff;font-size:clamp(40px,7vw,92px);line-height:.98;max-width:11ch;margin:0 0 22px}
 .ls-kicker{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-size:14px;font-weight:500;letter-spacing:.04em;color:rgba(255,255,255,.75)}
@@ -94,8 +94,11 @@ html.theme-light .ls{--fg:#101010;--mute:rgba(16,16,16,.62);--faint:rgba(16,16,1
 }
 @media (max-width:560px){
   .ls-hero-copy h1{max-width:none}
-  .ls-steps{grid-template-columns:1fr}
-  .ls-n{margin-bottom:18px}
+  .ls-steps{grid-template-columns:1fr;gap:0}
+  .ls-steps li{display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:22px 4px;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+  .ls-steps li:last-child{border-bottom:1px solid var(--line)}
+  .ls-n{grid-row:span 2;margin:4px 0 0}
+  .ls-steps h3{font-size:21px;margin-bottom:6px}
   .ls-facts{padding-left:8px;padding-right:8px}
   .ls-facts div{padding:0 6px}
   .ls-work-head .ls-nav{display:none}
